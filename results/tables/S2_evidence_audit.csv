@@ -1,0 +1,6 @@
+prompt,verdict,clusters,nuclei
+v2 (reference),data favour CellAPO,7,4570
+v2 (reference),data favour author label,6,10003
+v2 (textbook),ambiguous (<5 points),1,146
+v2 (textbook),data favour CellAPO,4,3496
+v2 (textbook),data favour author label,22,18985

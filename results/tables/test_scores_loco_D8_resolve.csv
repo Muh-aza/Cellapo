@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D8,Zhou2020,baseline,26,2,0,0.7307692307692307,0.7046654507055774,0.3442545109211776,0.7884615384615384,1.0,0.0
+D8,Zhou2020,default,26,2,0,0.8846153846153846,0.9262023615244313,0.5347222222222222,0.9038461538461539,1.0,0.0
+D8,Zhou2020,optimized,26,2,0,1.0,1.0,1.0,1.0,1.0,0.0

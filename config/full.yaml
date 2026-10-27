@@ -1,0 +1,69 @@
+# FULL STUDY: 11 PFC/DLPFC cohorts (D6 Mathys2024 to be added).
+# Tune on D1-D5 · test on D7-D12 · then --swap and --loco Dk.
+# Cohorts with transferred labels use consensus truth: label_key must agree with label_agree_with.
+
+project:
+  name: llm-cell-annotation-full
+  out_dir: results_full
+  cache_dir: cache/llm
+  seed: 0
+
+datasets:
+  D1:  {name: Anderson2023,     region: DLPFC, path: <path-to-your-data>,
+        label_key: predicted.id,  access: controlled, source: independent, diagnosis_key: Diagnosis, braak_key: Braak, sex_key: Sex}
+  D2:  {name: SEA-AD,           region: DLPFC, path: <path-to-your-data>,
+        label_key: predicted.id,  access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D3:  {name: Mathys2023,       region: DLPFC, path: <path-to-your-data>,
+        label_key: major_cell_type, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D4:  {name: Fujita2024,       region: DLPFC, path: <path-to-your-data>,
+        label_key: cell_type,     access: controlled, source: ROSMAP, diagnosis_key: disease, braak_key: braak, sex_key: sex}
+  D5:  {name: Almeida2024,      region: PFC,   path: <path-to-your-data>,
+        label_key: Cluster.id,    access: controlled, source: independent, diagnosis_key: disease, braak_key: braak, sex_key: sex}
+  D7:  {name: Mathys2019,       region: PFC,   path: <path-to-your-data>,
+        label_key: major.cell.type.prediction.mathy, label_agree_with: major.cell.type.prediction.seaad,
+        access: controlled, source: ROSMAP, diagnosis_key: Diagnosis, braak_key: null, sex_key: null}
+  D8:  {name: Zhou2020,         region: PFC,   path: <path-to-your-data>,
+        label_key: major.cell.type.prediction.mathy, label_agree_with: major.cell.type.prediction.seaad,
+        access: controlled, source: ROSMAP, diagnosis_key: Diagnosis, braak_key: null, sex_key: null}
+  D9:  {name: Lau2020,          region: PFC,   path: <path-to-your-data>,
+        label_key: major.cell.type.prediction.mathy, label_agree_with: major.cell.type.prediction.seaad,
+        access: controlled, source: independent, diagnosis_key: Diagnosis, braak_key: null, sex_key: null}
+  D10: {name: Otero-Garcia2022, region: PFC,   path: <path-to-your-data>,
+        label_key: major.cell.type.prediction.mathy, label_agree_with: major.cell.type.prediction.seaad,
+        access: controlled, source: independent, diagnosis_key: Diagnosis, braak_key: null, sex_key: null}
+  D11: {name: Morabito2021,     region: PFC,   path: <path-to-your-data>,
+        label_key: Cell.Type,     access: controlled, source: independent, diagnosis_key: Diagnosis, braak_key: Tangle.Stage, sex_key: Sex}
+  D12: {name: Sadick2022,       region: PFC,   path: <path-to-your-data>,
+        label_key: major.cell.type.prediction.mathy, label_agree_with: major.cell.type.prediction.seaad,
+        access: controlled, source: independent, diagnosis_key: Diagnosis, braak_key: null, sex_key: null}
+
+split:
+  optimize: [D1, D2, D3, D4, D5]
+  test:     [D7, D8, D9, D10, D11, D12]
+
+cell_types: [Exc, Inh, Oli, OPC, Ast, Mic, End, VLMC/Per]
+
+markers:
+  max_cells: 50000
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 1.0
+  min_cluster_size: 50
+  n_markers: 20
+  n_negative: 5
+
+llm:
+  provider: vllm
+  model: Qwen/Qwen3-32B              # served by vLLM on uth-gpu (sbcphadlp004), GPU 0
+  base_url: http://localhost:18000/v1   # SSH tunnel: cpu1 localhost:18000 -> uth-gpu (129.106.31.17) port 8000 (8000 is firewalled)
+  enable_thinking: false             # Qwen3: answer directly (faster); reasoning is a prompt category
+  temperature: 0
+  n_repeats: 1
+  max_token: <set-locally>
+
+optimize:
+  method: tpe
+  n_trials: 100
+  objective: macro_f1
+  min_cluster_purity: 0.6
+  label_free: {k: 20, match_min: 0.2, diff_max: 0.02, n_paraphrases: 1}

@@ -1,0 +1,14 @@
+{
+ "instruction": "stepwise",
+ "n_markers": 20,
+ "expr_stats": "pct_logfc_neg",
+ "context": "tissue_tech",
+ "label_set": "closed",
+ "reasoning": "cot",
+ "few_shot": 5,
+ "self_check": "alternative",
+ "fmt": "json_conf",
+ "panel": "canonical",
+ "ranking": "log2fc_pct25",
+ "examples": "textbook"
+}

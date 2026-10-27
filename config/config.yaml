@@ -1,0 +1,68 @@
+# Automatic prompt optimization for LLM cell-type annotation — 12 PFC/DLPFC snRNA-seq cohorts
+# Edit `path`, `label_key` and `access` for every dataset before the first run.
+
+project:
+  name: llm-cell-annotation
+  out_dir: results
+  cache_dir: cache/llm          # every LLM response is cached here (re-runs cost nothing)
+  seed: 0
+
+# access: controlled | open   (NIH NOT-OD-25-081)
+#   controlled -> only locally hosted models (provider: vllm / mock) may see these data
+#   open       -> external APIs allowed
+#   missing    -> treated as controlled
+# Values below are placeholders: CONFIRM each cohort's access tier and data use agreement.
+# source: ROSMAP | independent (used by the donor-source analysis)
+# diagnosis_key / braak_key / sex_key: obs column names (null = skip that stratified analysis)
+datasets:
+  D1:  {name: Anderson2023,      region: DLPFC, path: /path/to/Anderson2023.h5ad,     label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D2:  {name: SEA-AD_DLPFC,      region: DLPFC, path: /path/to/SEAAD_DLPFC.h5ad,      label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D3:  {name: Mathys2023,        region: DLPFC, path: /path/to/Mathys2023.h5ad,       label_key: celltype, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D4:  {name: Fujita2024,        region: DLPFC, path: /path/to/Fujita2024.h5ad,       label_key: celltype, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D5:  {name: Almeida2024,       region: PFC,   path: /path/to/Almeida2024.h5ad,      label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D6:  {name: Mathys2024,        region: PFC,   path: /path/to/Mathys2024.h5ad,       label_key: celltype, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D7:  {name: Mathys2019,        region: PFC,   path: /path/to/Mathys2019.h5ad,       label_key: celltype, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D8:  {name: Zhou2020,          region: DLPFC, path: /path/to/Zhou2020.h5ad,         label_key: celltype, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D9:  {name: Lau2020,           region: PFC,   path: /path/to/Lau2020.h5ad,          label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D10: {name: Otero-Garcia2022,  region: PFC,   path: /path/to/OteroGarcia2022.h5ad,  label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D11: {name: Morabito2021,      region: PFC,   path: /path/to/Morabito2021.h5ad,     label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+  D12: {name: Sadick2022,        region: PFC,   path: /path/to/Sadick2022.h5ad,       label_key: celltype, access: controlled, source: independent, diagnosis_key: null, braak_key: null, sex_key: null}
+
+split:
+  optimize: [D1, D2, D3, D4, D5, D6]
+  test:     [D7, D8, D9, D10, D11, D12]
+
+# Ground truth: 8 harmonized classes (L1)
+cell_types: [Exc, Inh, Oli, OPC, Ast, Mic, End, VLMC/Per]
+
+# Clusters and marker genes
+markers:
+  max_cells: 50000          # subsample per dataset
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 1.0
+  min_cluster_size: 50
+  n_markers: 20
+  n_negative: 5             # depleted genes, used by expr_stats = pct_logfc_neg
+
+# LLM — locally hosted open model via vLLM (OpenAI-compatible server on your own GPUs)
+#   start the server first, e.g.:  vllm serve Qwen/<model> --port 8000
+llm:
+  provider: vllm            # vllm (local) | mock (offline test) | openai | anthropic | gemini (open-access data only)
+  model: Qwen/REPLACE-WITH-FROZEN-VERSION
+  base_url: http://localhost:8000/v1
+  temperature: 0
+  n_repeats: 1              # at temperature 0 repeats are identical; use 3 with temperature > 0
+  max_token: <set-locally>
+
+# Prompt optimization (9 categories, see src/llmanno/prompts.py)
+optimize:
+  method: tpe               # tpe (Bayesian) | genetic | random
+  n_trials: 60
+  objective: macro_f1       # macro_f1 | accuracy (supervised)  ·  label_free (optional add-on analysis)
+  min_cluster_purity: 0.6   # clusters scored only if purity >= this
+  label_free:               # used only when objective: label_free
+    k: 20
+    match_min: 0.2
+    diff_max: 0.02
+    n_paraphrases: 1

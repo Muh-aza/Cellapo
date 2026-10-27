@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D4,Fujita2024,baseline,27,0,0,0.37037037037037035,0.56798,0.36981074481074483,0.5370370370370371,1.0,0.0
+D4,Fujita2024,default,27,0,0,0.5925925925925926,0.76082,0.4502164502164502,0.7222222222222222,1.0,0.0
+D4,Fujita2024,optimized,27,0,0,0.9259259259259259,0.95342,0.8553030303030302,0.9444444444444444,1.0,0.0

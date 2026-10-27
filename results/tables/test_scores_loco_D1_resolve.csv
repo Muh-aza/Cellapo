@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D1,Anderson2023,baseline,32,0,0,0.40625,0.48426993275696445,0.34883540372670807,0.5,1.0,0.0
+D1,Anderson2023,default,32,0,0,0.53125,0.617034902337496,0.3392191142191142,0.671875,1.0,0.0
+D1,Anderson2023,optimized,32,0,0,0.9375,0.9943563880883766,0.787037037037037,0.9375,1.0,0.0

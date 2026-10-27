@@ -1,0 +1,19 @@
+[project]
+name = "llmanno"
+version = "0.1.0"
+description = "LLM-based cell-type annotation with automatic prompt optimization across PFC/DLPFC snRNA-seq cohorts"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "pyyaml", "anndata", "scanpy", "leidenalg", "igraph", "optuna",
+]
+
+[project.optional-dependencies]
+llm = ["openai", "anthropic", "google-genai"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

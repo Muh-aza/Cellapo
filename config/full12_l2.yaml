@@ -1,0 +1,46 @@
+# L2 SUBTYPES (slide 7): 23 standard subtypes from the Mathys-lab high-resolution labels.
+# Only D3 (Mathys 2023) and D6 (Mathys 2024) have named subtypes. Tune on D3, test on D6, then --swap.
+# Same 9-category Bayesian search, same LLM; finer clustering so subtypes form their own clusters.
+level: L2
+
+project:
+  name: llm-cell-annotation-l2
+  out_dir: results_l2
+  cache_dir: cache/llm
+  seed: 0
+
+datasets:
+  D3:  {name: Mathys2023, region: DLPFC, path: <path-to-your-data>,
+        label_key: cell_type_high_resolution, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D6:  {name: Mathys2024, region: PFC,   path: <path-to-your-data>,
+        label_key: cell_type_high_resolution, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+
+split:
+  optimize: [D3]
+  test:     [D6]
+
+markers:
+  max_cells: 50000
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 3.0      # finer than L1 (1.0) so neuron subtypes separate
+  min_cluster_size: 30
+  n_markers: 20
+  n_negative: 5
+  gene_whitelist: <path-to-your-data>
+
+llm:
+  provider: vllm
+  model: Qwen/Qwen3-32B
+  base_url: http://localhost:18000/v1
+  enable_thinking: false
+  temperature: 0
+  n_repeats: 1
+  max_token: <set-locally>
+
+optimize:
+  method: tpe
+  n_trials: 100
+  objective: macro_f1
+  min_cluster_purity: 0.6
+  label_free: {k: 20, match_min: 0.2, diff_max: 0.02, n_paraphrases: 1}

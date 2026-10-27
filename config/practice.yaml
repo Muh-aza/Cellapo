@@ -1,0 +1,175 @@
+project:
+  name: llm-cell-annotation
+  out_dir: results_practice
+  cache_dir: cache/llm
+  seed: 0
+datasets:
+  D1:
+    name: Anderson2023
+    region: DLPFC
+    path: data/synthetic/D1.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D2:
+    name: SEA-AD_DLPFC
+    region: DLPFC
+    path: data/synthetic/D2.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D3:
+    name: Mathys2023
+    region: DLPFC
+    path: data/synthetic/D3.h5ad
+    label_key: celltype
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D4:
+    name: Fujita2024
+    region: DLPFC
+    path: data/synthetic/D4.h5ad
+    label_key: celltype
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D5:
+    name: Almeida2024
+    region: PFC
+    path: data/synthetic/D5.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D6:
+    name: Mathys2024
+    region: PFC
+    path: data/synthetic/D6.h5ad
+    label_key: celltype
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D7:
+    name: Mathys2019
+    region: PFC
+    path: data/synthetic/D7.h5ad
+    label_key: celltype
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D8:
+    name: Zhou2020
+    region: DLPFC
+    path: data/synthetic/D8.h5ad
+    label_key: celltype
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D9:
+    name: Lau2020
+    region: PFC
+    path: data/synthetic/D9.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D10:
+    name: Otero-Garcia2022
+    region: PFC
+    path: data/synthetic/D10.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D11:
+    name: Morabito2021
+    region: PFC
+    path: data/synthetic/D11.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+  D12:
+    name: Sadick2022
+    region: PFC
+    path: data/synthetic/D12.h5ad
+    label_key: celltype
+    access: controlled
+    source: independent
+    diagnosis_key: dx
+    braak_key: braaksc
+    sex_key: sex
+split:
+  optimize:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  test:
+  - D7
+  - D8
+  - D9
+  - D10
+  - D11
+  - D12
+cell_types:
+- Exc
+- Inh
+- Oli
+- OPC
+- Ast
+- Mic
+- End
+- VLMC/Per
+markers:
+  max_cells: 50000
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 1.0
+  min_cluster_size: 50
+  n_markers: 20
+  n_negative: 5
+llm:
+  provider: mock
+  model: mock
+  base_url: null
+  temperature: 0
+  n_repeats: 1
+  max_token: <set-locally>
+optimize:
+  method: tpe
+  n_trials: 15
+  objective: macro_f1
+  min_cluster_purity: 0.6
+  label_free:
+    k: 20
+    match_min: 0.2
+    diff_max: 0.02
+    n_paraphrases: 1

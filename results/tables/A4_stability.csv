@@ -1,0 +1,11 @@
+component,best (main),top-10 mode (main),best (swap),top-10 mode (swap),same best option
+instruction,expert,stepwise (9/10),expert,expert (10/10),True
+n_markers,30,30 (10/10),50,50 (10/10),False
+expr_stats,pct_logfc_neg,pct_logfc_neg (10/10),pct_logfc_neg,pct_logfc_neg (9/10),True
+context,none,none (7/10),tissue_disease,none (8/10),False
+label_set,ontology,ontology (10/10),ontology,closed (5/10),True
+reasoning,cot,cot (7/10),direct,direct (9/10),False
+few_shot,5,5 (10/10),5,5 (8/10),True
+self_check,alternative,alternative (5/10),alternative,alternative (9/10),True
+fmt,json_conf,json (9/10),json_conf,json (6/10),True
+panel,canonical,canonical (10/10),canonical,canonical (10/10),True

@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D2,SEA-AD,baseline,34,0,0,0.2647058823529412,0.3916547833095666,0.18083233293317327,0.39705882352941174,1.0,0.0
+D2,SEA-AD,default,34,0,0,0.5,0.66749333498667,0.39364035087719296,0.6323529411764706,1.0,0.0
+D2,SEA-AD,optimized,34,0,0,0.9411764705882353,0.9759232851799037,0.9217687074829932,0.9411764705882353,1.0,0.0

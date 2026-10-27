@@ -1,0 +1,12 @@
+{
+ "instruction": "expert",
+ "n_markers": 50,
+ "expr_stats": "pct_logfc_neg",
+ "context": "tissue_disease",
+ "label_set": "ontology",
+ "reasoning": "direct",
+ "few_shot": 5,
+ "self_check": "alternative",
+ "fmt": "json_conf",
+ "panel": "canonical"
+}

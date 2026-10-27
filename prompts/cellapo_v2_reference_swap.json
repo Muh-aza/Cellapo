@@ -1,0 +1,14 @@
+{
+ "instruction": "expert",
+ "n_markers": 20,
+ "expr_stats": "pct_logfc_neg",
+ "context": "tissue",
+ "label_set": "ontology",
+ "reasoning": "direct",
+ "few_shot": 3,
+ "self_check": "none",
+ "fmt": "json_conf",
+ "panel": "canonical",
+ "ranking": "wilcoxon",
+ "examples": "reference"
+}

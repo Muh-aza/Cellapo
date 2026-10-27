@@ -1,0 +1,14 @@
+{
+ "instruction": "stepwise",
+ "n_markers": 20,
+ "expr_stats": "pct_logfc",
+ "context": "tissue",
+ "label_set": "ontology",
+ "reasoning": "cot",
+ "few_shot": 5,
+ "self_check": "none",
+ "fmt": "json",
+ "panel": "canonical",
+ "ranking": "log2fc_pct25",
+ "examples": "textbook"
+}

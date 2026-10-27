@@ -1,0 +1,14 @@
+{
+ "instruction": "expert",
+ "n_markers": 50,
+ "expr_stats": "none",
+ "context": "tissue",
+ "label_set": "closed",
+ "reasoning": "cot",
+ "few_shot": 1,
+ "self_check": "verify",
+ "fmt": "json_conf",
+ "panel": "canonical",
+ "ranking": "log2fc",
+ "examples": "reference"
+}

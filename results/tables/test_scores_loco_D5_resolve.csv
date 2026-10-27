@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D5,Almeida2024,baseline,25,3,1,0.56,0.5846766169154228,0.48203383917669634,0.64,1.0,0.0
+D5,Almeida2024,default,25,3,1,0.64,0.609776119402985,0.500261643118786,0.74,1.0,0.0
+D5,Almeida2024,optimized,25,3,1,0.96,0.9781592039800995,0.9733806566104702,0.98,1.0,0.0

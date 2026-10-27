@@ -1,0 +1,18 @@
+# never commit data, results, caches or keys
+results*/
+cache/
+data/
+*.h5ad
+*.rds
+*.zip
+*.log
+*_log.txt
+*.pkl
+.vllm_key
+notebooks/*_out*.ipynb
+__pycache__/
+*.egg-info/
+
+# summary-level results are published
+!results/
+!results/**

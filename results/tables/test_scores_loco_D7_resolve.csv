@@ -1,0 +1,4 @@
+dataset,name,prompt,n_clusters,n_mixed_excluded,n_unclear_truth_excluded,accuracy,accuracy_cell_weighted,macro_f1,partial_credit,repeat_agreement,unknown_rate
+D7,Mathys2019,baseline,26,5,0,0.8461538461538461,0.7809108358052695,0.5595238095238095,0.8461538461538461,1.0,0.0
+D7,Mathys2019,default,26,5,0,0.9615384615384616,0.952503926016402,0.7777777777777777,0.9615384615384616,1.0,0.0
+D7,Mathys2019,optimized,26,5,0,1.0,1.0,1.0,1.0,1.0,0.0

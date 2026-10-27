@@ -1,0 +1,102 @@
+level: L3
+project:
+  name: llm-cell-annotation-l3-donor
+  out_dir: results_l3_donor
+  cache_dir: cache/llm
+  seed: 0
+datasets:
+  D3a:
+    name: Mathys2023 donor half a
+    region: DLPFC
+    path: <path-to-your-data>
+    obs_filter: &id001
+      cell_type_high_resolution:
+      - Mic P2RY12
+      - Mic MKI67
+      - Mic DUSP1
+      - Mic TPT1
+      - Ast CHI3L1
+      - Ast GRM3
+      - Ast DPP10
+      - Ast DCLK1
+      - Ast LUZP2
+    label_key: cell_type_high_resolution
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: null
+    braak_key: null
+    sex_key: null
+    donor_split:
+      key: projid
+      half: 0
+      seed: 0
+  D3b:
+    name: Mathys2023 donor half b
+    region: DLPFC
+    path: <path-to-your-data>
+    obs_filter: *id001
+    label_key: cell_type_high_resolution
+    access: controlled
+    source: ROSMAP
+    diagnosis_key: null
+    braak_key: null
+    sex_key: null
+    donor_split:
+      key: projid
+      half: 1
+      seed: 0
+split:
+  optimize:
+  - D3a
+  test:
+  - D3b
+markers:
+  max_cells: 100000
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 1.0
+  subcluster_resolution: 1.0
+  min_cluster_size: 30
+  n_markers: 20
+  n_negative: 5
+  panel_genes:
+  - P2RY12
+  - CX3CR1
+  - TMEM119
+  - MKI67
+  - TOP2A
+  - DUSP1
+  - FOS
+  - HSPA1A
+  - SPP1
+  - APOE
+  - AQP4
+  - GFAP
+  - CHI3L1
+  - SERPINA3
+  - VIM
+  - GRM3
+  - SLC1A2
+  gene_whitelist: <path-to-your-data>
+llm:
+  provider: vllm
+  model: Qwen/Qwen3-32B
+  base_url: http://localhost:18000/v1
+  enable_thinking: false
+  temperature: 0
+  n_repeats: 1
+  max_token: <set-locally>
+optimize:
+  method: tpe
+  n_trials: 100
+  objective: macro_f1
+  search_space:
+    panel:
+    - none
+    - canonical
+  min_cluster_purity: 0.6
+  label_free:
+    k: 20
+    match_min: 0.2
+    diff_max: 0.02
+    n_paraphrases: 1

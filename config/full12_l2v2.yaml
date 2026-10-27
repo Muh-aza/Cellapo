@@ -1,0 +1,52 @@
+# L2 SUBTYPES v2: more nuclei (D3 200k) + two-level clustering + subtype marker panel option.
+# L2 SUBTYPES (slide 7): 23 standard subtypes from the Mathys-lab high-resolution labels.
+# Only D3 (Mathys 2023) and D6 (Mathys 2024) have named subtypes. Tune on D3, test on D6, then --swap.
+# Same 9-category Bayesian search, same LLM; finer clustering so subtypes form their own clusters.
+level: L2
+
+project:
+  name: llm-cell-annotation-l2
+  out_dir: results_l2v2
+  cache_dir: cache/llm
+  seed: 0
+
+datasets:
+  D3:  {name: Mathys2023, region: DLPFC, path: <path-to-your-data>,
+        label_key: cell_type_high_resolution, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+  D6:  {name: Mathys2024, region: PFC,   path: <path-to-your-data>,
+        label_key: cell_type_high_resolution, access: controlled, source: ROSMAP, diagnosis_key: null, braak_key: null, sex_key: null}
+
+split:
+  optimize: [D3]
+  test:     [D6]
+
+markers:
+  max_cells: 200000          # D3 has 2.3M labelled nuclei; D6 file holds 50k
+  n_hvg: 2000
+  n_pcs: 50
+  leiden_resolution: 1.0
+  subcluster_resolution: 1.0  # split every cluster again so subtypes form their own clusters
+  min_cluster_size: 30
+  n_markers: 20
+  n_negative: 5
+  # textbook class + subclass markers (Allen/BICCN), shown only if the optimizer picks panel=canonical
+  panel_genes: [SNAP25, SLC17A7, GAD1, GAD2, CUX2, RORB, THEMIS, FEZF2, TSHZ2, FOXP2, PVALB, SST, VIP, LAMP5, PAX6,
+                MBP, PDGFRA, AQP4, P2RY12, CLDN5, PDGFRB, ACTA2, DCN, CD3E, MRC1]
+  gene_whitelist: <path-to-your-data>
+
+llm:
+  provider: vllm
+  model: Qwen/Qwen3-32B
+  base_url: http://localhost:18000/v1
+  enable_thinking: false
+  temperature: 0
+  n_repeats: 1
+  max_token: <set-locally>
+
+optimize:
+  method: tpe
+  n_trials: 100
+  objective: macro_f1
+  search_space: {panel: [none, canonical]}
+  min_cluster_purity: 0.6
+  label_free: {k: 20, match_min: 0.2, diff_max: 0.02, n_paraphrases: 1}

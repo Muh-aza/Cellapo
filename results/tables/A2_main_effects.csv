@@ -1,0 +1,21 @@
+split,component,eta2,options seen
+main,instruction,0.011,3
+main,n_markers,0.213,5
+main,expr_stats,0.069,4
+main,context,0.126,4
+main,label_set,0.112,3
+main,reasoning,0.005,3
+main,few_shot,0.134,4
+main,self_check,0.009,3
+main,fmt,0.43,3
+main,panel,0.178,2
+swap,instruction,0.01,3
+swap,n_markers,0.268,5
+swap,expr_stats,0.153,4
+swap,context,0.082,4
+swap,label_set,0.22,3
+swap,reasoning,0.061,3
+swap,few_shot,0.047,4
+swap,self_check,0.036,3
+swap,fmt,0.122,3
+swap,panel,0.376,2
